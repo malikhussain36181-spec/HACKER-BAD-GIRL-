@@ -3,76 +3,43 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BLACK HACKER SYSTEM</title>
+<title>HACKER BAD GIRL</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#030000;color:white;
- font-family:Arial;text-align:center;
-}
-.top{
- padding:20px;background:#160000;
- color:red;font-size:23px;font-weight:900;
- text-shadow:0 0 15px red;
- border-bottom:2px solid red;
-}
-.card{
- margin:25px 15px;padding:25px 15px;
- background:#100000;border:2px solid #b00000;
- border-radius:18px;box-shadow:0 0 22px red;
-}
-.key{font-size:75px;filter:drop-shadow(0 0 15px red)}
+body{margin:0;background:#030000;color:white;font-family:Arial;text-align:center}
+.top{padding:20px;background:#160000;color:red;font-size:23px;font-weight:900;text-shadow:0 0 15px red;border-bottom:2px solid red}
+.card{margin:25px 15px;padding:25px 15px;background:#100000;border:2px solid #b00000;border-radius:18px;box-shadow:0 0 22px red}
+.key{font-size:75px}
 h2{color:#ff1744;text-shadow:0 0 12px red}
 p{color:#aaa}
-input{
- width:90%;padding:15px;margin:10px 0;
- background:#080808;color:white;
- border:2px solid red;border-radius:10px;
- font-size:17px;text-align:center;
-}
-button{
- width:90%;padding:15px;margin:10px 0;
- background:linear-gradient(90deg,#760000,#ff0033);
- color:white;border:0;border-radius:10px;
- font-size:17px;font-weight:bold;
-}
+input{width:90%;padding:15px;margin:10px 0;background:#080808;color:white;border:2px solid red;border-radius:10px;font-size:17px;text-align:center}
+button{width:90%;padding:15px;margin:10px 0;background:linear-gradient(90deg,#760000,#ff0033);color:white;border:0;border-radius:10px;font-size:17px;font-weight:bold}
 .hidden{display:none}
-.status{
- font-size:25px;color:red;font-weight:900;
- text-shadow:0 0 15px red;
- animation:glow 1s infinite alternate;
-}
-@keyframes glow{
- from{text-shadow:0 0 5px red}
- to{text-shadow:0 0 25px red,0 0 40px red}
-}
-.loader{
- width:55px;height:55px;border:5px solid #400;
- border-top:5px solid red;border-radius:50%;
- margin:20px auto;animation:spin 1s linear infinite;
-}
+.status{font-size:25px;color:red;font-weight:900;text-shadow:0 0 15px red;animation:glow 1s infinite alternate}
+@keyframes glow{from{text-shadow:0 0 5px red}to{text-shadow:0 0 25px red}}
+.loader{width:55px;height:55px;border:5px solid #400;border-top:5px solid red;border-radius:50%;margin:20px auto;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.whatsapp{font-size:80px;filter:drop-shadow(0 0 15px #00e676)}
+.danger{color:#ff1744;font-weight:bold;font-size:18px;margin-top:20px;text-shadow:0 0 10px red}
 </style>
 </head>
 <body>
 
-<div class="top">☠ BLACK HACKER SYSTEM ☠</div>
+<div class="top">☠ HACKER BAD GIRL 💀🇦🇱</div>
 
 <div id="lock" class="card">
- <div class="key">🔒</div>
+ <div class="whatsapp">☠️</div>
  <h2>SYSTEM LOCKED</h2>
- <p>UNLOCK ACCESS TO CONTINUE</p>
+ <p>FOLLOW OUR WHATSAPP CHANNEL TO CONTINUE</p>
  <button onclick="openChannel()">📢 OPEN WHATSAPP CHANNEL</button>
- <p>Channel visit karne ke baad wapas aakar continue karein.</p>
- <button onclick="showKey()">🔑 ENTER ACCESS KEY</button>
+ <p>Channel visit karne ke baad website par wapas aayein.</p>
 </div>
 
 <div id="keybox" class="card hidden">
  <div class="key">🔑</div>
- <h2>ENTER SECRET KEY</h2>
- <input id="key" type="password" placeholder="Enter access key">
- <button onclick="unlock()">UNLOCK SYSTEM</button>
- <p id="keymsg"></p>
+ <h2>ACCESS UNLOCKED</h2>
+ <p>WELCOME TO HACKER BAD GIRL</p>
+ <button onclick="continueSystem()">CONTINUE ☠</button>
 </div>
 
 <div id="main" class="card hidden">
@@ -84,53 +51,50 @@ button{
 <div id="loading" class="card hidden">
  <div class="loader"></div>
  <h2>PROCESSING...</h2>
- <p>PLEASE WAIT</p>
+ <p>PLEASE WAIT...</p>
 </div>
 
 <div id="result" class="card hidden">
  <div style="font-size:75px">🚫</div>
  <div class="status">NUMBER BANNED 💀</div>
  <p id="resultnum"></p>
- <p>DEMO SIMULATION COMPLETE</p>
+ <div class="danger">
+ THIS NUMBER IS FUCKED BY HACKER BAD GIRL 💀🇦🇱
+ </div>
+ <p>VISUAL BAN SIMULATION</p>
  <button onclick="again()">BACK</button>
 </div>
 
 <script>
-const CHANNEL =
-"https://whatsapp.com/channel/0029VbEbxbc3QxRtHNLuYI1Y";
+const CHANNEL="https://whatsapp.com/channel/0029VbEbxbc3QxRtHNLuYI1Y";
 
 function openChannel(){
- window.open(CHANNEL,"_blank");
+ sessionStorage.setItem("channelVisited","yes");
+ window.location.href=CHANNEL;
 }
 
-function showKey(){
- document.getElementById("lock").classList.add("hidden");
- document.getElementById("keybox").classList.remove("hidden");
-}
-
-function unlock(){
- let k=document.getElementById("key").value;
- if(k==="BADGIRL"){
-  document.getElementById("keybox").classList.add("hidden");
-  document.getElementById("main").classList.remove("hidden");
- }else{
-  document.getElementById("keymsg").innerHTML=
-  "❌ WRONG KEY";
+window.addEventListener("pageshow",function(){
+ if(sessionStorage.getItem("channelVisited")==="yes"){
+  document.getElementById("lock").classList.add("hidden");
+  document.getElementById("keybox").classList.remove("hidden");
+  sessionStorage.removeItem("channelVisited");
  }
+});
+
+function continueSystem(){
+ document.getElementById("keybox").classList.add("hidden");
+ document.getElementById("main").classList.remove("hidden");
 }
 
 function start(){
  let n=document.getElementById("num").value.trim();
  if(!n){alert("Enter number first!");return;}
-
  document.getElementById("main").classList.add("hidden");
  document.getElementById("loading").classList.remove("hidden");
-
  setTimeout(()=>{
   document.getElementById("loading").classList.add("hidden");
   document.getElementById("result").classList.remove("hidden");
-  document.getElementById("resultnum").innerHTML=
-  "TARGET: "+n+"<br>VISUAL DEMO: FAKE BAN STATUS";
+  document.getElementById("resultnum").textContent="TARGET: "+n;
  },3000);
 }
 
